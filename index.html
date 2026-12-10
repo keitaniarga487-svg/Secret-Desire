@@ -458,41 +458,6 @@ async function verifierConnexion(){
 
 verifierConnexion();
 
-// AFFICHER L'UTILISATEUR
-function afficherUtilisateur(user){
- const username = user.user_metadata?.username || user.email;
-
- document.getElementById('loggedUser').textContent =
- "Bienvenue sur My Chats ❤️ " + username;
-
- document.getElementById('logoutButton').style.display = "block";
-}
-
-// DÉCONNEXION
-async function logoutUser(){
- const {error} = await supabaseClient.auth.signOut();
-
- if(error){
-   document.getElementById('authMessage').textContent = error.message;
-   return;
- }
-
- document.getElementById('loggedUser').textContent = "";
- document.getElementById('logoutButton').style.display = "none";
- document.getElementById('authMessage').textContent =
- "Tu es déconnecté.";
-}
-
-// RESTAURER LA SESSION
-async function verifierConnexion(){
- const {data,error} = await supabaseClient.auth.getSession();
-
- if(!error && data.session){
-   afficherUtilisateur(data.session.user);
- }
-}
-
-verifierConnexion();
  
 </script>
 
