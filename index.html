@@ -358,6 +358,108 @@ function saveProfile(){
  document.getElementById('profilePreview').textContent=
  "Profil aperçu : "+name+" — "+bio;
 }
+// CRÉATION DE COMPTE
+async function registerUser(){
+ const username = document.getElementById('authUsername').value.trim();
+ const email = document.getElementById('authEmail').value.trim();
+ const password = document.getElementById('authPassword').value;
+ const msg = document.getElementById('authMessage');
+
+ if(!username || !email || !password){
+   msg.textContent = "Remplis tous les champs.";
+   return;
+ }
+
+ if(password.length < 6){
+   msg.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+   return;
+ }
+
+ msg.textContent = "Création du compte en cours...";
+
+ const {data,error} = await supabaseClient.auth.signUp({
+   email: email,
+   password: password,
+   options: {
+     data: {username: username}
+   }
+ });
+
+ if(error){
+   msg.textContent = "Erreur : " + error.message;
+   return;
+ }
+
+ if(data.session){
+   msg.textContent = "Compte créé avec succès ! ❤️";
+ }else{
+   msg.textContent = "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
+ }
+}
+
+// CONNEXION
+async function loginUser(){
+ const email = document.getElementById('authEmail').value.trim();
+ const password = document.getElementById('authPassword').value;
+ const msg = document.getElementById('authMessage');
+
+ if(!email || !password){
+   msg.textContent = "Entre ton email et ton mot de passe.";
+   return;
+ }
+
+ msg.textContent = "Connexion en cours...";
+
+ const {data,error} = await supabaseClient.auth.signInWithPassword({
+   email: email,
+   password: password
+ });
+
+ if(error){
+   msg.textContent = "Erreur : " + error.message;
+   return;
+ }
+
+ msg.textContent = "Connexion réussie ! ❤️";
+ afficherUtilisateur(data.user);
+}
+
+// AFFICHER L'UTILISATEUR
+function afficherUtilisateur(user){
+ const username = user.user_metadata?.username || user.email;
+
+ document.getElementById('loggedUser').textContent =
+ "Bienvenue sur My Chats ❤️ " + username;
+
+ document.getElementById('logoutButton').style.display = "block";
+}
+
+// DÉCONNEXION
+async function logoutUser(){
+ const {error} = await supabaseClient.auth.signOut();
+
+ if(error){
+   document.getElementById('authMessage').textContent = error.message;
+   return;
+ }
+
+ document.getElementById('loggedUser').textContent = "";
+ document.getElementById('logoutButton').style.display = "none";
+ document.getElementById('authMessage').textContent =
+ "Tu es déconnecté.";
+}
+
+// RESTAURER LA SESSION
+async function verifierConnexion(){
+ const {data,error} = await supabaseClient.auth.getSession();
+
+ if(!error && data.session){
+   afficherUtilisateur(data.session.user);
+ }
+}
+
+verifierConnexion();
+ 
 </script>
 
 </body>
