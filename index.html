@@ -1,82 +1,336 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secret Desire</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Desire</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fff5f8;
-      color: #4a2435;
-      text-align: center;
-    }
-
-    header {
-      padding: 25px;
-      background: white;
-      color: #d63384;
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    main {
-      padding: 65px 20px;
-    }
-
-    h1 {
-      color: #d63384;
-      font-size: 36px;
-    }
-
-    p {
-      font-size: 17px;
-      line-height: 1.7;
-    }
-
-    button {
-      background: #d63384;
-      color: white;
-      border: none;
-      padding: 15px 30px;
-      border-radius: 30px;
-      font-size: 17px;
-      margin-top: 20px;
-    }
-
-    footer {
-      padding: 25px;
-      color: #a76b83;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff5f9;
+ color:#48283a;
+}
+header{
+ background:linear-gradient(135deg,#f18bb7,#a83b75);
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:12px 5px;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:5;
+ box-shadow:0 2px 8px #e9c9d8;
+}
+nav button{
+ background:#fff0f6;
+ color:#a83b75;
+ padding:10px 12px;
+}
+nav button.active{
+ background:#bd4d83;
+ color:white;
+}
+main{max-width:850px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+h2{color:#a83b75}
+.intro{
+ background:white;
+ border-radius:17px;
+ padding:22px;
+ text-align:center;
+ box-shadow:0 3px 12px #ead1dd;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:white;
+ border-radius:16px;
+ padding:15px;
+ text-align:center;
+ box-shadow:0 3px 10px #ead1dd;
+}
+.avatar{
+ width:85px;height:85px;
+ margin:auto;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#f4b3d0,#c64d87);
+ color:white;
+ font-size:30px;
+ font-weight:bold;
+}
+.card h3{color:#a83b75;margin-bottom:5px}
+.card p{font-size:13px;min-height:35px}
+button{
+ border:0;
+ border-radius:22px;
+ padding:12px 17px;
+ background:#bd4d83;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{opacity:.85}
+.panel{
+ background:white;
+ padding:18px;
+ margin-top:16px;
+ border-radius:16px;
+ box-shadow:0 3px 10px #ead1dd;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #e2afc7;
+ border-radius:10px;
+ font-size:15px;
+}
+.message{
+ background:#fce6f0;
+ padding:12px;
+ border-radius:13px;
+ margin:9px 0;
+}
+.message.me{
+ background:#e9d9f4;
+ text-align:right;
+}
+.small{font-size:12px;color:#896879}
+.notice{
+ background:#fff0d9;
+ border-radius:12px;
+ padding:12px;
+ font-size:13px;
+}
+footer{text-align:center;padding:25px;color:#a83b75}
+@media(min-width:650px){
+ .cards{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
+
 <body>
 
-  <header>♥ Secret Desire</header>
+<header>
+<h1>Secret Desire ❤️</h1>
+<p>Rencontres, émotions et histoires sans limites.</p>
+</header>
 
-  <main>
-    <h1>Bienvenue dans Secret Desire</h1>
+<nav>
+<button class="active" onclick="showPage('home',this)">Accueil</button>
+<button onclick="showPage('community',this)">Communauté</button>
+<button onclick="showPage('characters',this)">Personnages IA</button>
+<button onclick="showPage('relations',this)">Relations</button>
+</nav>
 
-    <p>
-      Découvrez des personnages fascinants,
-      vivez des histoires romantiques
-      et créez votre propre aventure.
-    </p>
+<main>
 
-    <button>Commencer l'aventure</button>
-  </main>
+<section id="home" class="page active">
+<div class="intro">
+<h2>Bienvenue dans Secret Desire</h2>
+<p>Rencontre de nouvelles personnes ou découvre des personnages fictifs avec leurs propres histoires.</p>
+<button onclick="showPage('community')">Rencontrer des personnes</button>
+<button onclick="showPage('characters')">Découvrir les personnages</button>
+</div>
 
-  <footer>
-    © 2026 Secret Desire
-  </footer>
+<div class="panel">
+<h2>Deux univers, une seule application</h2>
+<p>💬 Discute avec d'autres utilisateurs.</p>
+<p>❤️ Développe une relation virtuelle avec un personnage IA.</p>
+<p>🌹 Découvre des histoires qui évoluent selon tes choix.</p>
+</div>
+</section>
+
+<section id="community" class="page">
+<h2>💬 Communauté</h2>
+<p>Un espace pour rencontrer et discuter avec les autres utilisateurs.</p>
+
+<div class="notice">
+Aperçu de l'interface : les profils et messages réels seront activés après la connexion à Supabase.
+</div>
+
+<div class="panel">
+<h3>Ton profil</h3>
+<input id="username" placeholder="Ton pseudonyme">
+<textarea id="bio" placeholder="Présente-toi en quelques mots"></textarea>
+<button onclick="saveProfile()">Prévisualiser mon profil</button>
+<p id="profilePreview"></p>
+</div>
+
+<div class="panel">
+<h3>Conversations</h3>
+<div class="card">
+<div class="avatar">?</div>
+<h3>Communauté Secret Desire</h3>
+<p>Les autres membres apparaîtront ici après leur inscription.</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>Messages privés</h3>
+<p>La messagerie entre utilisateurs sera disponible après activation des comptes et de la base de données.</p>
+</div>
+</section>
+
+<section id="characters" class="page">
+<h2>❤️ Nos personnages IA</h2>
+<p>Choisis ton personnage et découvre son histoire.</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="avatar">D</div>
+<h3>Deboua</h3>
+<p>Réservé, mystérieux, voix grave.</p>
+<button onclick="openCharacter('Deboua')">Rencontrer</button>
+</div>
+
+<div class="card">
+<div class="avatar">M</div>
+<h3>Mohamed</h3>
+<p>Intelligent, ambitieux et surprenant.</p>
+<button onclick="openCharacter('Mohamed')">Rencontrer</button>
+</div>
+
+<div class="card">
+<div class="avatar">D</div>
+<h3>Demba</h3>
+<p>Sociable, drôle et plein de secrets.</p>
+<button onclick="openCharacter('Demba')">Rencontrer</button>
+</div>
+
+<div class="card">
+<div class="avatar">A</div>
+<h3>Awa</h3>
+<p>Sensible, amoureuse et déterminée.</p>
+<button onclick="openCharacter('Awa')">Rencontrer</button>
+</div>
+
+<div class="card">
+<div class="avatar">B</div>
+<h3>Bintou</h3>
+<p>Indépendante et courageuse.</p>
+<button onclick="openCharacter('Bintou')">Rencontrer</button>
+</div>
+
+<div class="card">
+<div class="avatar">L</div>
+<h3>Lama</h3>
+<p>Douce, intelligente et mystérieuse.</p>
+<button onclick="openCharacter('Lama')">Rencontrer</button>
+</div>
+
+</div>
+
+<div class="panel" id="characterChat" style="display:none">
+<h2 id="characterName"></h2>
+<div id="characterMessages"></div>
+<input id="characterInput" placeholder="Écris ton message...">
+<button onclick="sendCharacterMessage()">Envoyer</button>
+<p class="small">Aperçu de conversation : l'IA sera connectée dans une prochaine étape.</p>
+</div>
+</section>
+
+<section id="relations" class="page">
+<h2>🌹 Mes relations</h2>
+<div class="panel">
+<h3>Relations avec les personnages</h3>
+<p>Chaque histoire pourra évoluer selon tes conversations et tes décisions.</p>
+<p>❤️ Amitié</p>
+<p>💕 Rapprochement</p>
+<p>💗 Relation amoureuse</p>
+</div>
+<div class="panel">
+<h3>Mes relations avec les utilisateurs</h3>
+<p>Tu pourras retrouver ici les personnes avec lesquelles tu échanges et les demandes de conversation.</p>
+<p class="small">Cette fonction sera activée avec la messagerie réelle.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+Secret Desire © 2026
+<p>Les personnages sont fictifs et générés par intelligence artificielle.</p>
+</footer>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button) button.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+let selectedCharacter="";
+
+const introductions={
+ Deboua:"Salut... Moi c'est Deboua. Je ne parle pas beaucoup, mais j'aime les conversations sincères. Tu voulais me parler ?",
+ Mohamed:"Salut ! Moi c'est Mohamed. J'aime découvrir les gens et parler de projets. Et toi ?",
+ Demba:"Eh salut ! Moi c'est Demba. Toujours prêt pour une bonne conversation !",
+ Awa:"Coucou... Je suis Awa. J'ai beaucoup de choses dans le cœur, surtout concernant Deboua. Et toi, comment vas-tu ?",
+ Bintou:"Bonjour ! Moi c'est Bintou. J'aime la liberté, la sincérité et les personnes authentiques.",
+ Lama:"Bonsoir... Je suis Lama. J'aime les conversations profondes et les petits secrets."
+};
+
+function openCharacter(name){
+ selectedCharacter=name;
+ document.getElementById('characterChat').style.display='block';
+ document.getElementById('characterName').textContent="Conversation avec "+name;
+ document.getElementById('characterMessages').innerHTML=
+ '<div class="message">'+introductions[name]+'</div>';
+ document.getElementById('characterInput').value="";
+ document.getElementById('characterChat').scrollIntoView({behavior:'smooth'});
+}
+
+function sendCharacterMessage(){
+ const input=document.getElementById('characterInput');
+ const message=input.value.trim();
+ if(!message)return;
+ const area=document.getElementById('characterMessages');
+ const bubble=document.createElement('div');
+ bubble.className='message me';
+ bubble.textContent=message;
+ area.appendChild(bubble);
+ const reply=document.createElement('div');
+ reply.className='message';
+ reply.textContent="Merci pour ton message ! Ma véritable intelligence artificielle sera bientôt connectée pour te répondre personnellement.";
+ area.appendChild(reply);
+ input.value="";
+}
+
+function saveProfile(){
+ const name=document.getElementById('username').value.trim();
+ const bio=document.getElementById('bio').value.trim();
+ if(!name){
+  alert("Choisis d'abord un pseudonyme.");
+  return;
+ }
+ document.getElementById('profilePreview').textContent=
+ "Profil aperçu : "+name+" — "+bio;
+}
+</script>
 
 </body>
   </html>
-  
+                              
