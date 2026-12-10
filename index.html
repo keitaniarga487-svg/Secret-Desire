@@ -358,6 +358,103 @@ function saveProfile(){
  document.getElementById('profilePreview').textContent=
  "Profil aperçu : "+name+" — "+bio;
 }
+async function registerUser(){
+ const username = document.getElementById('authUsername').value.trim();
+ const email = document.getElementById('authEmail').value.trim();
+ const password = document.getElementById('authPassword').value;
+ const msg = document.getElementById('authMessage');
+
+ if(!username || !email || !password){
+   msg.textContent = "Remplis tous les champs.";
+   return;
+ }
+
+ if(password.length < 6){
+   msg.textContent = "6 caractères minimum pour le mot de passe.";
+   return;
+ }
+
+ msg.textContent = "Création du compte...";
+
+ const {data,error} = await supabaseClient.auth.signUp({
+   email,
+   password,
+   options:{
+     data:{username}
+   }
+ });
+
+ if(error){
+   msg.textContent = "Erreur : " + error.message;
+   return;
+ }
+
+ if(data.session){
+   afficherUtilisateur(data.user);
+   msg.textContent = "Bienvenue sur My Chats ! ❤️";
+ }else{
+   msg.textContent = "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
+ }
+}
+
+async function loginUser(){
+ const email = document.getElementById('authEmail').value.trim();
+ const password = document.getElementById('authPassword').value;
+ const msg = document.getElementById('authMessage');
+
+ if(!email || !password){
+   msg.textContent = "Entre ton email et ton mot de passe.";
+   return;
+ }
+
+ msg.textContent = "Connexion...";
+
+ const {data,error} = await supabaseClient.auth.signInWithPassword({
+   email,
+   password
+ });
+
+ if(error){
+   msg.textContent = "Erreur : " + error.message;
+   return;
+ }
+
+ afficherUtilisateur(data.user);
+ msg.textContent = "Connexion réussie ! ❤️";
+}
+
+function afficherUtilisateur(user){
+ const username = user.user_metadata?.username || user.email;
+
+ document.getElementById('loggedUser').textContent =
+ "Bienvenue, " + username + " ❤️";
+
+ document.getElementById('logoutButton').style.display = "block";
+}
+
+async function logoutUser(){
+ const {error} = await supabaseClient.auth.signOut();
+
+ if(error){
+   document.getElementById('authMessage').textContent = error.message;
+   return;
+ }
+
+ document.getElementById('loggedUser').textContent = "";
+ document.getElementById('logoutButton').style.display = "none";
+ document.getElementById('authMessage').textContent = "Déconnexion réussie.";
+}
+
+async function verifierConnexion(){
+ const {data,error} = await supabaseClient.auth.getSession();
+
+ if(!error && data.session){
+   afficherUtilisateur(data.session.user);
+ }
+}
+
+verifierConnexion();
+ 
 // CRÉATION DE COMPTE
 async function registerUser(){
  const username = document.getElementById('authUsername').value.trim();
