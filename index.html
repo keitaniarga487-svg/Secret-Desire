@@ -168,6 +168,23 @@ footer{text-align:center;padding:25px;color:#a83b75}
 Aperçu de l'interface : les profils et messages réels seront activés après la connexion à Supabase.
 </div>
 
+<div class="panel" id="authPanel">
+  <h3>❤️ Compte My Chats</h3>
+
+  <input id="authUsername" placeholder="Ton pseudonyme">
+  <input id="authEmail" type="email" placeholder="Ton adresse email">
+  <input id="authPassword" type="password" placeholder="Mot de passe (6 caractères minimum)">
+
+  <button onclick="registerUser()">Créer mon compte</button>
+  <button onclick="loginUser()">Se connecter</button>
+
+  <p id="authMessage" class="small"></p>
+  <p id="loggedUser"></p>
+  <button id="logoutButton" onclick="logoutUser()" style="display:none">
+    Se déconnecter
+  </button>
+</div>
+ 
 <div class="panel">
 <h3>Ton profil</h3>
 <input id="username" placeholder="Ton pseudonyme">
