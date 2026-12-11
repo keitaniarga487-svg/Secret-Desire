@@ -386,7 +386,10 @@ if(birthDate > new Date().toISOString().slice(0,10)){
    email,
    password,
    options:{
-     data:{username}
+  data:{
+    username: username,
+    birth_date: birthDate
+  }
    }
  });
 
