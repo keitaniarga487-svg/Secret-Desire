@@ -367,17 +367,18 @@ async function registerUser(){
  const username = document.getElementById('authUsername').value.trim();
  const email = document.getElementById('authEmail').value.trim();
  const password = document.getElementById('authPassword').value;
+ const birthDate = document.getElementById('authBirthDate').value;
  const msg = document.getElementById('authMessage');
 
- if(!username || !email || !password){
-   msg.textContent = "Remplis tous les champs.";
+ if(!username || !email || !password || !birthDate){
+   msg.textContent = "Remplis tous les champs, y compris ta date de naissance.";
    return;
- }
+}
 
- if(password.length < 6){
-   msg.textContent = "6 caractères minimum pour le mot de passe.";
+if(birthDate > new Date().toISOString().slice(0,10)){
+   msg.textContent = "La date de naissance ne peut pas être dans le futur.";
    return;
- }
+}
 
  msg.textContent = "Création du compte...";
 
