@@ -194,52 +194,112 @@ footer {
     <p>Un espace pour discuter, partager et découvrir de nouvelles histoires.</p>
   </div>
 
-  
+
 <div class="panel">
   <h3>Créer mon compte 💙</h3>
 
-  <label for="authUsername">Nom d'utilisateur</label>
-  <input id="authUsername" type="text"
-         placeholder="Choisis ton pseudonyme" required>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" onclick="showAuth('email')">
+      Par e-mail
+    </button>
+    <button type="button" onclick="showAuth('phone')">
+      Par téléphone
+    </button>
+  </div>
 
-  <label for="authEmail">Adresse email</label>
-  <input id="authEmail" type="email"
-         placeholder="Ton adresse email" required>
+  <!-- INSCRIPTION PAR EMAIL -->
+  <div id="emailAuth">
+    <h4>Compte par e-mail</h4>
 
-  <label for="authPassword">Mot de passe</label>
-  <input id="authPassword" type="password"
-         placeholder="8 caractères minimum" required>
+    <input id="authUsername" type="text"
+      placeholder="Nom d'utilisateur">
 
-  <label for="authBirthDate">Date de naissance</label>
-  <input id="authBirthDate" type="date" required>
+    <input id="authEmail" type="email"
+      placeholder="Adresse e-mail">
 
-  <label for="authCountry">Pays</label>
-  <input id="authCountry" type="text"
-         placeholder="Exemple : Mali" required>
+    <input id="authPassword" type="password"
+      placeholder="Mot de passe (8 caractères minimum)">
 
-  <label for="authGender">Genre</label>
-  <select id="authGender" required>
-    <option value="">Choisir ton genre</option>
-    <option value="Homme">Homme</option>
-    <option value="Femme">Femme</option>
-  </select>
+    <input id="authBirthDate" type="date">
 
-  <p class="small">
-    Ton âge sera calculé automatiquement.
-    Tu pourras ajouter une biographie plus tard.
-  </p>
+    <input id="authCountry" type="text"
+      placeholder="Pays">
 
-  <button onclick="registerUser()">Créer mon compte</button>
-  <button onclick="loginUser()">Se connecter</button>
+    <select id="authGender">
+      <option value="">Choisir ton genre</option>
+      <option value="Homme">Homme</option>
+      <option value="Femme">Femme</option>
+    </select>
+
+    <button onclick="registerUser()">Créer mon compte</button>
+    <button onclick="loginUser()">Se connecter</button>
+  </div>
+
+  <!-- INSCRIPTION PAR TELEPHONE -->
+  <div id="phoneAuth" class="hidden">
+    <h4>Compte par téléphone 📱</h4>
+
+    <input id="phoneUsername" type="text"
+      placeholder="Nom d'utilisateur">
+
+    <input id="phoneNumber" type="tel"
+      placeholder="+223XXXXXXXX">
+
+    <input id="phonePassword" type="password"
+      placeholder="Mot de passe (8 caractères minimum)">
+
+    <input id="phoneBirthDate" type="date">
+
+    <input id="phoneCountry" type="text"
+      placeholder="Pays">
+
+    <select id="phoneGender">
+      <option value="">Choisir ton genre</option>
+      <option value="Homme">Homme</option>
+      <option value="Femme">Femme</option>
+    </select>
+
+    <button onclick="registerPhone()">
+      Recevoir mon code SMS
+    </button>
+
+    <div id="phoneVerification" class="hidden">
+      <p>Entre le code de confirmation reçu par SMS :</p>
+
+      <input id="phoneOTP" type="text"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="Code à 6 chiffres">
+
+      <button onclick="verifyPhone()">
+        Confirmer mon numéro
+      </button>
+    </div>
+
+    <hr>
+
+    <h4>Déjà inscrit par téléphone ?</h4>
+
+    <input id="phoneLogin" type="tel"
+      placeholder="+223XXXXXXXX">
+
+    <input id="phoneLoginPassword" type="password"
+      placeholder="Ton mot de passe">
+
+    <button onclick="loginPhone()">
+      Se connecter
+    </button>
+  </div>
 
   <p id="authMessage" class="small"></p>
   <p id="loggedUser"></p>
 
   <button id="logoutButton" class="hidden"
-          onclick="logoutUser()">
+    onclick="logoutUser()">
     Se déconnecter
   </button>
-</div>
+  </div>
+  
   
 
   <div class="panel">
