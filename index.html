@@ -459,20 +459,19 @@ function saveProfile() {
     "Profil aperçu : " + name + " — " + bio;
 }
 
+
 async function registerUser() {
   const username = document.getElementById('authUsername').value.trim();
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   const birthDate = document.getElementById('authBirthDate').value;
+  const country = document.getElementById('authCountry').value.trim();
+  const gender = document.getElementById('authGender').value;
   const msg = document.getElementById('authMessage');
 
-  if (!username || !email || !password || !birthDate) {
-    msg.textContent = "Remplis tous les champs.";
-    return;
-  }
-
-  if (birthDate > new Date().toISOString().slice(0, 10)) {
-    msg.textContent = "La date de naissance ne peut pas être dans le futur.";
+  if (!username || !email || !password ||
+      !birthDate || !country || !gender) {
+    msg.textContent = "Remplis tous les champs obligatoires.";
     return;
   }
 
@@ -481,15 +480,53 @@ async function registerUser() {
     return;
   }
 
-  msg.textContent = "Création du compte...";
+  const parts = birthDate.split('-').map(Number);
+  const today = new Date();
+
+  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+
+  if (
+    !birthDate ||
+    birth.getFullYear() !== parts[0] ||
+    birth.getMonth() !== parts[1] - 1 ||
+    birth.getDate() !== parts[2] ||
+    birth > today
+  ) {
+    msg.textContent = "Vérifie ta date de naissance.";
+    return;
+  }
+
+  let age = today.getFullYear() - parts[0];
+
+  if (
+    today.getMonth() < parts[1] - 1 ||
+    (today.getMonth() === parts[1] - 1 &&
+     today.getDate() < parts[2])
+  ) {
+    age--;
+  }
+
+  if (age < 18) {
+    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
+    return;
+  }
+
+  if (age > 120) {
+    msg.textContent = "Vérifie ta date de naissance.";
+    return;
+  }
+
+  msg.textContent = "Création du compte en cours...";
 
   const { data, error } = await supabaseClient.auth.signUp({
     email,
     password,
     options: {
       data: {
-        username,
-        birth_date: birthDate
+        username: username,
+        birth_date: birthDate,
+        country: country,
+        gender: gender
       }
     }
   });
@@ -506,8 +543,8 @@ async function registerUser() {
     msg.textContent =
       "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
   }
-}
-
+  }
+  
 async function loginUser() {
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
