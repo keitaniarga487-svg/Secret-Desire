@@ -537,13 +537,16 @@ async function registerUser() {
     return;
   }
 
-  if (data.session) {
+    if (data.session) {
     afficherUtilisateur(data.user);
     msg.textContent = "Bienvenue sur My Chats !";
-    } else {
+  } else {
     msg.textContent =
       "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
   }
+}
+
+async function loginUser() {
   
   
   
