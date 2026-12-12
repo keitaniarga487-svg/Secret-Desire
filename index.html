@@ -127,7 +127,7 @@ h2 { color: var(--dark-blue); }
 .card h3 { color: var(--dark-blue); margin-bottom: 5px; }
 .card p { font-size: 13px; min-height: 35px; }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   padding: 13px;
   margin: 8px 0;
@@ -460,6 +460,7 @@ function saveProfile() {
 }
 
 
+
 async function registerUser() {
   const username = document.getElementById('authUsername').value.trim();
   const email = document.getElementById('authEmail').value.trim();
@@ -544,6 +545,7 @@ async function registerUser() {
       "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
   }
   }
+  
   
 async function loginUser() {
   const email = document.getElementById('authEmail').value.trim();
