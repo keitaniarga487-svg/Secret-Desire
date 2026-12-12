@@ -521,6 +521,153 @@ function saveProfile() {
 
 
 
+function showAuth(type) {
+  document.getElementById('emailAuth').classList.toggle(
+    'hidden', type !== 'email'
+  );
+
+  document.getElementById('phoneAuth').classList.toggle(
+    'hidden', type !== 'phone'
+  );
+
+  document.getElementById('authMessage').textContent = "";
+}
+
+
+async function registerPhone() {
+  const username = document.getElementById('phoneUsername').value.trim();
+  const phone = document.getElementById('phoneNumber').value.trim();
+  const password = document.getElementById('phonePassword').value;
+  const birthDate = document.getElementById('phoneBirthDate').value;
+  const country = document.getElementById('phoneCountry').value.trim();
+  const gender = document.getElementById('phoneGender').value;
+  const msg = document.getElementById('authMessage');
+
+  if (!username || !phone || !password ||
+      !birthDate || !country || !gender) {
+    msg.textContent = "Remplis tous les champs.";
+    return;
+  }
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    msg.textContent = "Entre ton numéro au format international, par exemple +223XXXXXXXX.";
+    return;
+  }
+
+  if (password.length < 8) {
+    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+    return;
+  }
+
+  const parts = birthDate.split('-').map(Number);
+  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+  const today = new Date();
+
+  if (
+    birth.getFullYear() !== parts[0] ||
+    birth.getMonth() !== parts[1] - 1 ||
+    birth.getDate() !== parts[2] ||
+    birth > today
+  ) {
+    msg.textContent = "Date de naissance invalide.";
+    return;
+  }
+
+  let age = today.getFullYear() - parts[0];
+
+  if (
+    today.getMonth() < parts[1] - 1 ||
+    (today.getMonth() === parts[1] - 1 &&
+     today.getDate() < parts[2])
+  ) {
+    age--;
+  }
+
+  if (age < 18 || age > 120) {
+    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
+    return;
+  }
+
+  msg.textContent = "Préparation de l'inscription...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    phone: phone,
+    password: password,
+    options: {
+      channel: 'sms',
+      data: {
+        username: username,
+        birth_date: birthDate,
+        country: country,
+        gender: gender
+      }
+    }
+  });
+
+  if (error) {
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  document.getElementById('phoneVerification')
+    .classList.remove('hidden');
+
+  msg.textContent =
+    "Demande envoyée. Entre le code SMS si tu l'as reçu.";
+}
+
+
+async function verifyPhone() {
+  const phone = document.getElementById('phoneNumber').value.trim();
+  const token = document.getElementById('phoneOTP').value.trim();
+  const msg = document.getElementById('authMessage');
+
+  if (!token) {
+    msg.textContent = "Entre le code reçu.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.verifyOtp({
+    phone: phone,
+    token: token,
+    type: 'sms'
+  });
+
+  if (error) {
+    msg.textContent = "Erreur de confirmation : " + error.message;
+    return;
+  }
+
+  afficherUtilisateur(data.user);
+  msg.textContent = "Numéro confirmé ! Bienvenue sur My Chats.";
+}
+
+
+async function loginPhone() {
+  const phone = document.getElementById('phoneLogin').value.trim();
+  const password = document.getElementById('phoneLoginPassword').value;
+  const msg = document.getElementById('authMessage');
+
+  if (!phone || !password) {
+    msg.textContent = "Entre ton numéro et ton mot de passe.";
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      phone: phone,
+      password: password
+    });
+
+  if (error) {
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  afficherUtilisateur(data.user);
+  msg.textContent = "Connexion réussie !";
+  }
+  
 async function registerUser() {
   const username = document.getElementById('authUsername').value.trim();
   const email = document.getElementById('authEmail').value.trim();
