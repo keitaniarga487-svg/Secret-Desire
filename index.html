@@ -194,24 +194,53 @@ footer {
     <p>Un espace pour discuter, partager et découvrir de nouvelles histoires.</p>
   </div>
 
-  <div class="panel">
-    <h3>Mon compte</h3>
-    <input id="authUsername" placeholder="Ton pseudonyme">
-    <input id="authEmail" type="email" placeholder="Adresse email">
-    <input id="authPassword" type="password" placeholder="Mot de passe">
-    <label for="authBirthDate">Date de naissance</label>
-    <input id="authBirthDate" type="date">
+  
+<div class="panel">
+  <h3>Créer mon compte 💙</h3>
 
-    <button onclick="registerUser()">Créer mon compte</button>
-    <button onclick="loginUser()">Se connecter</button>
+  <label for="authUsername">Nom d'utilisateur</label>
+  <input id="authUsername" type="text"
+         placeholder="Choisis ton pseudonyme" required>
 
-    <p id="authMessage" class="small"></p>
-    <p id="loggedUser"></p>
+  <label for="authEmail">Adresse email</label>
+  <input id="authEmail" type="email"
+         placeholder="Ton adresse email" required>
 
-    <button id="logoutButton" class="hidden" onclick="logoutUser()">
-      Se déconnecter
-    </button>
-  </div>
+  <label for="authPassword">Mot de passe</label>
+  <input id="authPassword" type="password"
+         placeholder="8 caractères minimum" required>
+
+  <label for="authBirthDate">Date de naissance</label>
+  <input id="authBirthDate" type="date" required>
+
+  <label for="authCountry">Pays</label>
+  <input id="authCountry" type="text"
+         placeholder="Exemple : Mali" required>
+
+  <label for="authGender">Genre</label>
+  <select id="authGender" required>
+    <option value="">Choisir ton genre</option>
+    <option value="Homme">Homme</option>
+    <option value="Femme">Femme</option>
+  </select>
+
+  <p class="small">
+    Ton âge sera calculé automatiquement.
+    Tu pourras ajouter une biographie plus tard.
+  </p>
+
+  <button onclick="registerUser()">Créer mon compte</button>
+  <button onclick="loginUser()">Se connecter</button>
+
+  <p id="authMessage" class="small"></p>
+  <p id="loggedUser"></p>
+
+  <button id="logoutButton" class="hidden"
+          onclick="logoutUser()">
+    Se déconnecter
+  </button>
+</div>
+  
 
   <div class="panel">
     <h3>Bienvenue dans notre communauté</h3>
