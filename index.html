@@ -519,23 +519,26 @@ async function registerUser() {
 
   msg.textContent = "Création du compte en cours...";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        username: username,
-        birth_date: birthDate,
-        country: country,
-        gender: gender
-      }
+  
+const { data, error } = await supabaseClient.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://keitaniarga487-svg.github.io/Secret-Desire/",
+    data: {
+      username: username,
+      birth_date: birthDate,
+      country: country,
+      gender: gender
     }
-  });
-
-  if (error) {
-    msg.textContent = "Erreur : " + error.message;
-    return;
   }
+});
+
+if (error) {
+  msg.textContent = "Erreur : " + error.message;
+  return;
+  }
+  
 
     if (data.session) {
     afficherUtilisateur(data.user);
