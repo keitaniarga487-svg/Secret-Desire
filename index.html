@@ -3,42 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769c2">
 <title>My Chats</title>
 
 <style>
- 
-  padding: 25px;
-  color: #a83b75;
+:root {
+  --blue: #1769c2;
+  --dark-blue: #10477f;
+  --light-blue: #eaf4ff;
+  --background: #f3f8ff;
+  --white: #ffffff;
+  --text: #203750;
+  --muted: #71849a;
+  --border: #d9e8f7;
 }
 
-@media (min-width: 650px) {
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
- }
-   
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #fff5f9;
-  color: #48283a;
+  background: var(--background);
+  color: var(--text);
 }
 
 header {
-  background: linear-gradient(135deg, #f18bb7, #a83b75);
+  background: linear-gradient(135deg, #2989e8, #10477f);
   color: white;
   text-align: center;
   padding: 25px 12px;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 30px;
-}
-
-header p {
-  margin-bottom: 0;
-}
+header h1 { margin: 0; font-size: 30px; }
+header p { margin-bottom: 0; }
 
 nav {
   display: flex;
@@ -50,17 +47,29 @@ nav {
   position: sticky;
   top: 0;
   z-index: 5;
-  box-shadow: 0 2px 8px #e9c9d8;
+  box-shadow: 0 2px 8px #d8e6f5;
 }
 
+button {
+  border: 0;
+  border-radius: 22px;
+  padding: 12px 17px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { opacity: .85; }
+
 nav button {
-  background: #fff0f6;
-  color: #a83b75;
+  background: var(--light-blue);
+  color: var(--dark-blue);
   padding: 10px 12px;
 }
 
 nav button.active {
-  background: #bd4d83;
+  background: var(--blue);
   color: white;
 }
 
@@ -70,25 +79,20 @@ main {
   padding: 18px;
 }
 
-.page {
-  display: none;
-}
+.page { display: none; }
+.page.active { display: block; }
 
-.page.active {
-  display: block;
-}
+h2 { color: var(--dark-blue); }
 
-h2 {
-  color: #a83b75;
-}
-
-.intro {
+.intro, .card, .panel {
   background: white;
-  border-radius: 17px;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 3px 12px #ead1dd;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 3px 12px #dce8f5;
+  margin-bottom: 15px;
 }
+
+.intro { text-align: center; }
 
 .cards {
   display: grid;
@@ -97,11 +101,13 @@ h2 {
 }
 
 .card {
-  background: white;
-  border-radius: 16px;
-  padding: 15px;
   text-align: center;
-  box-shadow: 0 3px 10px #ead1dd;
+  margin: 0;
+  padding: 15px;
+}
+
+@media (min-width: 650px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
 
 .avatar {
@@ -112,72 +118,44 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f4b3d0, #c64d87);
+  background: linear-gradient(135deg, #58a9f4, #1769c2);
   color: white;
   font-size: 30px;
   font-weight: bold;
 }
 
-.card h3 {
-  color: #a83b75;
-  margin-bottom: 5px;
-}
-
-.card p {
-  font-size: 13px;
-  min-height: 35px;
-}
-
-button {
-  border: 0;
-  border-radius: 22px;
-  padding: 12px 17px;
-  background: #bd4d83;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: .85;
-}
-
-.panel {
-  background: white;
-  padding: 18px;
-  margin-top: 16px;
-  border-radius: 16px;
-  box-shadow: 0 3px 10px #ead1dd;
-}
+.card h3 { color: var(--dark-blue); margin-bottom: 5px; }
+.card p { font-size: 13px; min-height: 35px; }
 
 input, textarea {
   width: 100%;
   padding: 13px;
   margin: 8px 0;
-  border: 1px solid #e2afc7;
+  border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 15px;
+  background: white;
+  color: var(--text);
 }
 
+textarea { min-height: 85px; resize: vertical; }
+
 .message {
-  background: #fce6f0;
+  background: var(--light-blue);
   padding: 12px;
   border-radius: 13px;
   margin: 9px 0;
 }
 
 .message.me {
-  background: #e9d9f4;
+  background: #d6eaff;
   text-align: right;
 }
 
-.small {
-  font-size: 12px;
-  color: #896879;
-}
+.small { font-size: 12px; color: var(--muted); }
 
 .notice {
-  background: #fff0d9;
+  background: #eaf4ff;
   border-radius: 12px;
   padding: 12px;
   font-size: 13px;
@@ -185,303 +163,381 @@ input, textarea {
 
 footer {
   text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
 
+.hidden { display: none !important; }
 </style>
 </head>
 
 <body>
 
-<header>z>
-  <button onclick="registerUser()">Créer mon compte</button>
-  <button onclick="loginUser()">Se connecter</button>
+<header>
+  <h1>💙 My Chats</h1>
+  <p>Connecte-toi, partage et fais de nouvelles rencontres.</p>
+</header>
 
-  <p id="authMessage" class="small"></p>
-  <p id="loggedUser"></p>
-  <button id="logoutButton" onclick="logoutUser()" style="display:none">
-    Se déconnecter
-  </button>
-</div>
- 
-<div class="panel">
-<h3>Ton profil</h3>
-<input id="username" placeholder="Ton pseudonyme">
-<textarea id="bio" placeholder="Présente-toi en quelques mots"></textarea>
-<button onclick="saveProfile()">Prévisualiser mon profil</button>
-<p id="profilePreview"></p>
-</div>
+<nav>
+  <button class="active" onclick="showPage('home',this)">Accueil</button>
+  <button onclick="showPage('community',this)">Communauté</button>
+  <button onclick="showPage('characters',this)">Personnages IA</button>
+  <button onclick="showPage('relations',this)">Relations</button>
+  <button onclick="showPage('profile',this)">Mon profil</button>
+</nav>
 
-<div class="panel">
-<h3>Conversations</h3>
-<div class="card">
-<div class="avatar">?</div>
-<h3>Communauté My Chats</h3>
-<p>Les autres membres apparaîtront ici après leur inscription.</p>
-</div>
-</div>
+<main>
 
-<div class="panel">
-<h3>Messages privés</h3>
-<p>La messagerie entre utilisateurs sera disponible après activation des comptes et de la base de données.</p>
-</div>
+<section id="home" class="page active">
+  <div class="intro">
+    <h2>Bienvenue sur My Chats 💙</h2>
+    <p>Un espace pour discuter, partager et découvrir de nouvelles histoires.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Mon compte</h3>
+    <input id="authUsername" placeholder="Ton pseudonyme">
+    <input id="authEmail" type="email" placeholder="Adresse email">
+    <input id="authPassword" type="password" placeholder="Mot de passe">
+    <label for="authBirthDate">Date de naissance</label>
+    <input id="authBirthDate" type="date">
+
+    <button onclick="registerUser()">Créer mon compte</button>
+    <button onclick="loginUser()">Se connecter</button>
+
+    <p id="authMessage" class="small"></p>
+    <p id="loggedUser"></p>
+
+    <button id="logoutButton" class="hidden" onclick="logoutUser()">
+      Se déconnecter
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>Bienvenue dans notre communauté</h3>
+    <p>Retrouve les autres membres et découvre les personnages IA.</p>
+  </div>
+</section>
+
+<section id="community" class="page">
+  <h2>Communauté 💬</h2>
+
+  <div class="panel">
+    <h3>Les membres de My Chats</h3>
+    <p>Les membres inscrits pourront apparaître ici.</p>
+    <p class="small">L'affichage des membres sera relié à Supabase dans une prochaine étape.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Messagerie privée</h3>
+    <p>Les conversations privées seront activées avec la messagerie réelle.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Stories et publications</h3>
+    <p>Les membres pourront partager leurs photos et leurs moments avec la communauté.</p>
+  </div>
 </section>
 
 <section id="characters" class="page">
-<h2>❤️ Nos personnages IA</h2>
-<p>Choisis ton personnage et découvre son histoire.</p>
+  <h2>Nos personnages IA 💙</h2>
+  <p>Choisis ton personnage et découvre son histoire.</p>
 
-<div class="cards">
+  <div class="cards">
 
-<div class="card">
-<div class="avatar">D</div>
-<h3>Deboua</h3>
-<p>Réservé, mystérieux, voix grave.</p>
-<button onclick="openCharacter('Deboua')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">D</div>
+      <h3>Deboua</h3>
+      <p>Réservé, mystérieux, voix grave.</p>
+      <button onclick="openCharacter('Deboua')">Rencontrer</button>
+    </div>
 
-<div class="card">
-<div class="avatar">M</div>
-<h3>Mohamed</h3>
-<p>Intelligent, ambitieux et surprenant.</p>
-<button onclick="openCharacter('Mohamed')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">M</div>
+      <h3>Mohamed</h3>
+      <p>Intelligent, ambitieux et surprenant.</p>
+      <button onclick="openCharacter('Mohamed')">Rencontrer</button>
+    </div>
 
-<div class="card">
-<div class="avatar">D</div>
-<h3>Demba</h3>
-<p>Sociable, drôle et plein de secrets.</p>
-<button onclick="openCharacter('Demba')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">D</div>
+      <h3>Demba</h3>
+      <p>Sociable, drôle et plein de secrets.</p>
+      <button onclick="openCharacter('Demba')">Rencontrer</button>
+    </div>
 
-<div class="card">
-<div class="avatar">A</div>
-<h3>Awa</h3>
-<p>Sensible, amoureuse et déterminée.</p>
-<button onclick="openCharacter('Awa')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">A</div>
+      <h3>Awa</h3>
+      <p>Sensible, amoureuse et déterminée.</p>
+      <button onclick="openCharacter('Awa')">Rencontrer</button>
+    </div>
 
-<div class="card">
-<div class="avatar">B</div>
-<h3>Bintou</h3>
-<p>Indépendante et courageuse.</p>
-<button onclick="openCharacter('Bintou')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">B</div>
+      <h3>Bintou</h3>
+      <p>Indépendante et courageuse.</p>
+      <button onclick="openCharacter('Bintou')">Rencontrer</button>
+    </div>
 
-<div class="card">
-<div class="avatar">L</div>
-<h3>Lama</h3>
-<p>Douce, intelligente et mystérieuse.</p>
-<button onclick="openCharacter('Lama')">Rencontrer</button>
-</div>
+    <div class="card">
+      <div class="avatar">L</div>
+      <h3>Lama</h3>
+      <p>Douce, intelligente et mystérieuse.</p>
+      <button onclick="openCharacter('Lama')">Rencontrer</button>
+    </div>
 
-</div>
+  </div>
 
-<div class="panel" id="characterChat" style="display:none">
-<h2 id="characterName"></h2>
-<div id="characterMessages"></div>
-<input id="characterInput" placeholder="Écris ton message...">
-<button onclick="sendCharacterMessage()">Envoyer</button>
-<p class="small">Aperçu de conversation : l'IA sera connectée dans une prochaine étape.</p>
-</div>
+  <div class="panel hidden" id="characterChat">
+    <h2 id="characterName"></h2>
+    <div id="characterMessages"></div>
+    <input id="characterInput" placeholder="Écris ton message...">
+    <button onclick="sendCharacterMessage()">Envoyer</button>
+    <p class="small">Les réponses sont actuellement des démonstrations, en attendant la connexion de la véritable IA.</p>
+  </div>
 </section>
 
 <section id="relations" class="page">
-<h2>🌹 Mes relations</h2>
-<div class="panel">
-<h3>Relations avec les personnages</h3>
-<p>Chaque histoire pourra évoluer selon tes conversations et tes décisions.</p>
-<p>❤️ Amitié</p>
-<p>💕 Rapprochement</p>
-<p>💗 Relation amoureuse</p>
-</div>
-<div class="panel">
-<h3>Mes relations avec les utilisateurs</h3>
-<p>Tu pourras retrouver ici les personnes avec lesquelles tu échanges et les demandes de conversation.</p>
-<p class="small">Cette fonction sera activée avec la messagerie réelle.</p>
-</div>
+  <h2>Mes relations 💙</h2>
+
+  <div class="panel">
+    <h3>Relations avec les personnages</h3>
+    <p>Chaque histoire pourra évoluer selon les conversations et les décisions.</p>
+    <p>💙 Amitié</p>
+    <p>🤝 Rapprochement</p>
+    <p>💕 Relation amoureuse</p>
+  </div>
+
+  <div class="panel">
+    <h3>Relations avec les utilisateurs</h3>
+    <p>Tu pourras retrouver tes contacts et tes demandes de conversation.</p>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h2>Mon profil 👤</h2>
+
+  <div class="panel">
+    <h3>Mes informations</h3>
+    <input id="username" placeholder="Ton pseudonyme">
+    <textarea id="bio" placeholder="Présente-toi en quelques mots"></textarea>
+    <button onclick="saveProfile()">Prévisualiser mon profil</button>
+    <p id="profilePreview"></p>
+  </div>
 </section>
 
 </main>
 
 <footer>
-My Chats © 2026
-<p>Les personnages sont fictifs et générés par intelligence artificielle.</p>
+  My Chats © 2026
+  <p>Les personnages sont fictifs et générés par intelligence artificielle.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
-const SUPABASE_ANON_KEY ="sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
+const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
 
 const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
-console.log("my chats connecté à Supabase !");
- 
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(button) button.classList.add('active');
- window.scrollTo(0,0);
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if (button) button.classList.add('active');
+
+  window.scrollTo(0, 0);
 }
 
-let selectedCharacter="";
+let selectedCharacter = "";
 
-const introductions={
- Deboua:"Salut... Moi c'est Deboua. Je ne parle pas beaucoup, mais j'aime les conversations sincères. Tu voulais me parler ?",
- Mohamed:"Salut ! Moi c'est Mohamed. J'aime découvrir les gens et parler de projets. Et toi ?",
- Demba:"Eh salut ! Moi c'est Demba. Toujours prêt pour une bonne conversation !",
- Awa:"Coucou... Je suis Awa. J'ai beaucoup de choses dans le cœur, surtout concernant Deboua. Et toi, comment vas-tu ?",
- Bintou:"Bonjour ! Moi c'est Bintou. J'aime la liberté, la sincérité et les personnes authentiques.",
- Lama:"Bonsoir... Je suis Lama. J'aime les conversations profondes et les petits secrets."
+const introductions = {
+  Deboua: "Salut... Moi c'est Deboua. Je ne parle pas beaucoup, mais j'aime les conversations sincères. Tu voulais me parler ?",
+  Mohamed: "Salut ! Moi c'est Mohamed. J'aime découvrir les gens et parler de projets. Et toi ?",
+  Demba: "Eh salut ! Moi c'est Demba. Toujours prêt pour une bonne conversation !",
+  Awa: "Coucou... Je suis Awa. J'ai beaucoup de choses dans le cœur, surtout concernant Deboua. Et toi, comment vas-tu ?",
+  Bintou: "Bonjour ! Moi c'est Bintou. J'aime la liberté, la sincérité et les personnes authentiques.",
+  Lama: "Bonsoir... Je suis Lama. J'aime les conversations profondes et les petits secrets."
 };
 
-function openCharacter(name){
- selectedCharacter=name;
- document.getElementById('characterChat').style.display='block';
- document.getElementById('characterName').textContent="Conversation avec "+name;
- document.getElementById('characterMessages').innerHTML=
- '<div class="message">'+introductions[name]+'</div>';
- document.getElementById('characterInput').value="";
- document.getElementById('characterChat').scrollIntoView({behavior:'smooth'});
+function openCharacter(name) {
+  selectedCharacter = name;
+
+  document.getElementById('characterChat').classList.remove('hidden');
+
+  document.getElementById('characterName').textContent =
+    "Conversation avec " + name;
+
+  document.getElementById('characterMessages').innerHTML = "";
+
+  const message = document.createElement('div');
+  message.className = 'message';
+  message.textContent = introductions[name];
+
+  document.getElementById('characterMessages').appendChild(message);
+
+  document.getElementById('characterInput').value = "";
+
+  document.getElementById('characterChat').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
 
-function sendCharacterMessage(){
- const input=document.getElementById('characterInput');
- const message=input.value.trim();
- if(!message)return;
- const area=document.getElementById('characterMessages');
- const bubble=document.createElement('div');
- bubble.className='message me';
- bubble.textContent=message;
- area.appendChild(bubble);
- const reply=document.createElement('div');
- reply.className='message';
- reply.textContent="Merci pour ton message ! Ma véritable intelligence artificielle sera bientôt connectée pour te répondre personnellement.";
- area.appendChild(reply);
- input.value="";
+function sendCharacterMessage() {
+  const input = document.getElementById('characterInput');
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const area = document.getElementById('characterMessages');
+
+  const bubble = document.createElement('div');
+  bubble.className = 'message me';
+  bubble.textContent = message;
+  area.appendChild(bubble);
+
+  const reply = document.createElement('div');
+  reply.className = 'message';
+  reply.textContent =
+    "Merci pour ton message ! Ma véritable intelligence artificielle sera bientôt connectée pour te répondre personnellement.";
+
+  area.appendChild(reply);
+  input.value = "";
 }
 
-function saveProfile(){
- const name=document.getElementById('username').value.trim();
- const bio=document.getElementById('bio').value.trim();
- if(!name){
-  alert("Choisis d'abord un pseudonyme.");
-  return;
- }
- document.getElementById('profilePreview').textContent=
- "Profil aperçu : "+name+" — "+bio;
-}
-async function registerUser(){
- const username = document.getElementById('authUsername').value.trim();
- const email = document.getElementById('authEmail').value.trim();
- const password = document.getElementById('authPassword').value;
- const birthDate = document.getElementById('authBirthDate').value;
- const msg = document.getElementById('authMessage');
+function saveProfile() {
+  const name = document.getElementById('username').value.trim();
+  const bio = document.getElementById('bio').value.trim();
 
- if(!username || !email || !password || !birthDate){
-   msg.textContent = "Remplis tous les champs, y compris ta date de naissance.";
-   return;
-}
-
-if(birthDate > new Date().toISOString().slice(0,10)){
-   msg.textContent = "La date de naissance ne peut pas être dans le futur.";
-   return;
-}
-
- msg.textContent = "Création du compte...";
-
- const {data,error} = await supabaseClient.auth.signUp({
-   email,
-   password,
-   options:{
-  data:{
-    username: username,
-    birth_date: birthDate
+  if (!name) {
+    alert("Choisis d'abord un pseudonyme.");
+    return;
   }
-   }
- });
 
- if(error){
-   msg.textContent = "Erreur : " + error.message;
-   return;
- }
-
- if(data.session){
-   afficherUtilisateur(data.user);
-   msg.textContent = "Bienvenue sur My Chats ! ❤️";
- }else{
-   msg.textContent = "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
- }
+  document.getElementById('profilePreview').textContent =
+    "Profil aperçu : " + name + " — " + bio;
 }
 
-async function loginUser(){
- const email = document.getElementById('authEmail').value.trim();
- const password = document.getElementById('authPassword').value;
- const msg = document.getElementById('authMessage');
+async function registerUser() {
+  const username = document.getElementById('authUsername').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const birthDate = document.getElementById('authBirthDate').value;
+  const msg = document.getElementById('authMessage');
 
- if(!email || !password){
-   msg.textContent = "Entre ton email et ton mot de passe.";
-   return;
- }
+  if (!username || !email || !password || !birthDate) {
+    msg.textContent = "Remplis tous les champs.";
+    return;
+  }
 
- msg.textContent = "Connexion...";
+  if (birthDate > new Date().toISOString().slice(0, 10)) {
+    msg.textContent = "La date de naissance ne peut pas être dans le futur.";
+    return;
+  }
 
- const {data,error} = await supabaseClient.auth.signInWithPassword({
-   email,
-   password
- });
+  if (password.length < 8) {
+    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+    return;
+  }
 
- if(error){
-   msg.textContent = "Erreur : " + error.message;
-   return;
- }
+  msg.textContent = "Création du compte...";
 
- afficherUtilisateur(data.user);
- msg.textContent = "Connexion réussie ! ❤️";
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        username,
+        birth_date: birthDate
+      }
+    }
+  });
+
+  if (error) {
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if (data.session) {
+    afficherUtilisateur(data.user);
+    msg.textContent = "Bienvenue sur My Chats !";
+  } else {
+    msg.textContent =
+      "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
+  }
 }
-// AFFICHER L'UTILISATEUR
-function afficherUtilisateur(user){
- const username = user.user_metadata?.username || user.email;
 
- document.getElementById('loggedUser').textContent =
- "Bienvenue sur My Chats ❤️ " + username;
+async function loginUser() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const msg = document.getElementById('authMessage');
 
- document.getElementById('logoutButton').style.display = "block";
+  if (!email || !password) {
+    msg.textContent = "Entre ton email et ton mot de passe.";
+    return;
+  }
+
+  msg.textContent = "Connexion...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  afficherUtilisateur(data.user);
+  msg.textContent = "Connexion réussie !";
 }
 
-// DÉCONNEXION
-async function logoutUser(){
- const {error} = await supabaseClient.auth.signOut();
+function afficherUtilisateur(user) {
+  const username = user.user_metadata?.username || user.email;
 
- if(error){
-   document.getElementById('authMessage').textContent = error.message;
-   return;
- }
+  document.getElementById('loggedUser').textContent =
+    "Bienvenue sur My Chats, " + username;
 
- document.getElementById('loggedUser').textContent = "";
- document.getElementById('logoutButton').style.display = "none";
- document.getElementById('authMessage').textContent =
- "Tu es déconnecté.";
+  document.getElementById('logoutButton').classList.remove('hidden');
 }
 
-// RESTAURER LA SESSION
-async function verifierConnexion(){
- const {data,error} = await supabaseClient.auth.getSession();
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
 
- if(!error && data.session){
-   afficherUtilisateur(data.session.user);
- }
+  if (error) {
+    document.getElementById('authMessage').textContent = error.message;
+    return;
+  }
+
+  document.getElementById('loggedUser').textContent = "";
+  document.getElementById('logoutButton').classList.add('hidden');
+  document.getElementById('authMessage').textContent = "Tu es déconnecté.";
+}
+
+async function verifierConnexion() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (!error && data.session) {
+    afficherUtilisateur(data.session.user);
+  }
 }
 
 verifierConnexion();
-
- 
 </script>
 
 </body>
-  </html>
-                              
+ </html>
+ 
